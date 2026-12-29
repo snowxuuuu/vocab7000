@@ -7975,7 +7975,7 @@ $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('toc').onclick=()
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return;const f=e.target.closest('button,input,textarea'),L=!$('work').hidden;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
   else if(L&&(e.key==='ArrowDown'||(e.key===' '&&!f))){e.preventDefault();step(1)}else if(L&&e.key==='ArrowUp'){e.preventDefault();step(-1)}});
-let sw=null;$('app').addEventListener('touchstart',e=>{sw=e.touches.length===1&&!e.target.closest('.on .row:not(.up)>span:not(.n),.on #tail,.sheet,#pull,.tools,.pad')?[e.touches[0].clientX,e.touches[0].clientY,Date.now()]:null},{passive:true});
+let sw=null;$('app').addEventListener('touchstart',e=>{sw=e.touches.length===1&&!(page().k==='read'&&!artNow())&&!e.target.closest('.on .row:not(.up)>span:not(.n),.on #tail,.sheet,#pull,.tools,.pad,.chips,#mode,textarea,input')?[e.touches[0].clientX,e.touches[0].clientY,Date.now()]:null},{passive:true});
 $('app').addEventListener('touchend',e=>{if(!sw||!getSelection().isCollapsed)return;const t=e.changedTouches[0],dx=t.clientX-sw[0],dy=t.clientY-sw[1];if(Math.abs(dx)>70&&Math.abs(dx)>2.2*Math.abs(dy)&&Date.now()-sw[2]<600)turn(dx<0?1:-1);sw=null},{passive:true});
 
 /* ---------- 拍照批改：Claude 只抄寫照片上的字，對錯由單字本比對，最後由使用者確認 ---------- */
